@@ -39,24 +39,24 @@ You have a couple of formatting options via attributes of the fenced code block 
 Note that to specify options in attribtues, you need to use the curly braces syntax and have the `.mermaid` class attached.
 Admittedly, this is uglier than the earlier syntax on top - but that's how Pandoc wants it.
 
-    // saves generated diagram in the img subfolder of the current working dir
-
-    ```{.mermaid loc=img}
+    ```{.mermaid format=png caption="A diagram"}
     // Your diagram code here
     ```
 
+Options marked "env only" can only be set through their environment variable, for all diagrams of a run.
+An attribute with a value outside the allowed ones stops the filter with an error; unknown attributes are ignored.
 
-| Option Name | default value | env var | Notes|
-|-------------|---------------|---------|------|
-|   `caption` |             | `MERMAID_FILTER_CAPTION`| Sets `alt=` attribute on the image|
-| `format`    | png         | `MERMAID_FILTER_FORMAT` | Allowed - `svg`|
-| `width`     |               | `MERMAID_FILTER_WIDTH`  |Corresponds to `--size` flag of mermaid.cli: caps width and height, scaling smaller diagrams up. Unset, a diagram keeps its natural size|
-| `theme`     | default       | `MERMAID_FILTER_THEME`  |Corresponds to `--theme`  flag of mermaid.cli|
-|`background` | `white`       | `MERMAID_FILTER_BACKGROUND` |Correponds to `--backgroundColor` flag of mermaid.cli|
-| `filename`  | NA            | `MERMAID_FILTER_FILENAME`| Takes precedence |
-| `loc`| `inline` | `MERMAID_FILTER_LOC`| inline - generates a data url; `imgur` - uploads to imgur; `loc=anythingelse` saves images to folder `anythingelse`
-| `scale` | 1|`MERMAID_FILTER_SCALE`| |
-| `imageclass` ||`MERMAID_FILTER_IMAGECLASS`| |
+| Option Name | default value | env var | Attribute values | Notes|
+|-------------|---------------|---------|------------------|------|
+| `caption`   |               | `MERMAID_FILTER_CAPTION`| any text | Sets `alt=` attribute on the image|
+| `format`    | svg           | `MERMAID_FILTER_FORMAT` | `svg`, `png`, `pdf` | |
+| `width`     |               | `MERMAID_FILTER_WIDTH`  | positive integer |Corresponds to `--size` flag of mermaid.cli: caps width and height, scaling smaller diagrams up. Unset, a diagram keeps its natural size|
+| `theme`     | default       | `MERMAID_FILTER_THEME`  | lowercase letters and `-` |Corresponds to `--theme`  flag of mermaid.cli|
+|`background` | `white`       | `MERMAID_FILTER_BACKGROUND` | color name or `#` hex |Correponds to `--backgroundColor` flag of mermaid.cli|
+| `scale`     | 1             | `MERMAID_FILTER_SCALE`  | number | |
+| `imageClass`|               | `MERMAID_FILTER_IMAGECLASS` | any text | |
+| `filename`  | NA            | `MERMAID_FILTER_FILENAME`| env only | Takes precedence |
+| `loc`       | `inline`      | `MERMAID_FILTER_LOC`    | env only | inline - generates a data url; anything else saves images to that folder|
 
 You can also specify an ID to be applied to the rendered image. This may be useful to use [`pandoc-crossref`](https://github.com/lierdakil/pandoc-crossref) or similar packages to reference your diagrams, for example:
 
