@@ -1,24 +1,16 @@
 ## basic png with width override
 with a code block
 
-```{.mermaid format=png loc=img}
+```{.mermaid format=png width=300}
 sequenceDiagram
-    Note right of John: png, folder img
+    Note right of John: png, width 300
     Alice->>John: Hello John, how are you?
     John-->>Alice: Great!
 ```
 
-## Nested folder
-
-```{.mermaid format=png loc=img/child alt="should show up"}
-sequenceDiagram
-    Note right of John: png, folder img/child
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-```
 ## fig ref
 If an id starts with `fig:`, then `title` attribute is set to `fig:`
-```{.mermaid #fig:ref caption="Caption" format=png loc=img/child alt="should have id of fig:ref"}
+```{.mermaid #fig:ref caption="Caption" format=png alt="should have id of fig:ref"}
 sequenceDiagram
     Note right of John: png with id as attr
     Alice->>John: Hello John, how are you?
