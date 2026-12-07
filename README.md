@@ -75,7 +75,7 @@ JSON and CSS configuration
 
 Mermaid cli allows you to specify additional options in a json configuration file and a css file. `mermaid-filter`
 will look in the current working directory for `.mermaid-config.json` and `.mermaid.css` and if found, pass them in to
-mermaid cli.
+mermaid cli. `MERMAID_FILTER_MERMAID_CONFIG` and `MERMAID_FILTER_MERMAID_CSS` name other files instead.
 
-Puppeteer Configuration - `mermaid-filter` will look in the current working directory for a `.puppeteer.json` and pass it
-on to mermaid cli (`-p` option of mmdc)if found
+Puppeteer Configuration - a puppeteer config file is passed on to mermaid cli (`-p` option of mmdc) only when
+`MERMAID_FILTER_PUPPETEER_CONFIG` names it; a `.puppeteer.json` in the working directory is not read.
