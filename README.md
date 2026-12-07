@@ -12,31 +12,25 @@ Write your diagrams in fenced code blocks as usual like this:
     ~~~
 
 
-and get this in rendered doc <img
-src="https://cdn.rawgit.com/raghur/mermaid-filter/master/img/diagram-1.svg"
-width="100%"/>
+and get this in rendered doc <img src="img/diagram-1.svg" width="100%"/>
 
 Installation and usage
 ---------------------
 
-1. `npm install --global mermaid-filter`
+Requires Node.js 22.13 or newer and pandoc 3 or newer.
+
+1. `npm install --global github:doits/mermaid-filter`
 2. To convert your markdown file `something.md` into `something.html`, use `pandoc -t html -F mermaid-filter -o something.html something.md`
 
 
 **WINDOWS** - you need `mermaid-filter.cmd` in the line above
-
-**Windows 8.1** - On windows 8.1, `mermaid-filter.cmd` fails - apparently due to change in how the CMD.exe works
-for subprocesses? - see this [issue thread](https://github.com/jgm/pandoc/issues/3458).
-You have to edit the globally installed `mermaid-filter.cmd` located in `c:\users\<username>\AppData\Roaming\npm`
-to use `~dp$PATH:0`.
-Unfortunately, you will need to do this each time you install/update mermaid-filter since it overwrites the cmd file.
 
 Attributes
 --------------------
 
 You have a couple of formatting options via attributes of the fenced code block to control the rendering
 
-Note that to specify options in attribtues, you need to use the curly braces syntax and have the `.mermaid` class attached.
+Note that to specify options in attributes, you need to use the curly braces syntax and have the `.mermaid` class attached.
 Admittedly, this is uglier than the earlier syntax on top - but that's how Pandoc wants it.
 
     ```{.mermaid format=png caption="A diagram"}

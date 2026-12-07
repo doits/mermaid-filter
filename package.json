@@ -12,7 +12,7 @@
     "pandoc",
     "mermaid"
   ],
-  "repository": "https://github.com/raghur/mermaid-filter",
+  "repository": "https://github.com/doits/mermaid-filter",
   "author": "Raghu Rajagopalan",
   "license": "BSD-2-Clause",
   "engines": {
