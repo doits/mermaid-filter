@@ -22,4 +22,4 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Run tests
-        run: npm test -- --coverage
+        run: npm test -- --experimental-test-coverage

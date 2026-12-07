@@ -6,7 +6,7 @@
   "scripts": {
     "e2e": "./test.sh",
     "lint": "eslint",
-    "test": "jest"
+    "test": "node --test"
   },
   "keywords": [
     "pandoc",
@@ -27,7 +27,6 @@
   },
   "devDependencies": {
     "eslint": "^10.16.0",
-    "jest": "^30.5.2",
     "neostandard": "^0.14.1"
   }
 }
