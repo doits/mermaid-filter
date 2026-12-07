@@ -15,10 +15,16 @@
   "repository": "https://github.com/raghur/mermaid-filter",
   "author": "Raghu Rajagopalan",
   "license": "BSD-2-Clause",
-  "preferGlobal": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "bin": {
     "mermaid-filter": "index.js"
   },
+  "files": [
+    "index.js",
+    "lib/filter.js"
+  ],
   "dependencies": {
     "@mermaid-js/mermaid-cli": "^12",
     "pandoc-filter": "^2.2.0",
